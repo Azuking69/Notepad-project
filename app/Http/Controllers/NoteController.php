@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 // import
 use Illuminate\Http\Request;
+use App\Models\Note;
 
 class NoteController extends Controller
 {
