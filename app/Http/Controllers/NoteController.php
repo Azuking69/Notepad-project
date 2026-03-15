@@ -12,6 +12,6 @@ class NoteController extends Controller
     public function index()
     {
         $notes = Note::all();
-        return $notes;
+        return response()->json($notes, 200, [], JSON_UNESCAPED_UNICODE);
     }
 }
