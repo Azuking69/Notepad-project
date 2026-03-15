@@ -10,4 +10,4 @@ Route::get('/', function () {
 });
 
 // note table의 데이터 취득
-Route::get('/note', [NoteController::class, 'index']);
+Route::get('/notes', [NoteController::class, 'index']);
