@@ -8,9 +8,3 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-
-// note table의 데이터 취득
-Route::get('/notes', [NoteController::class, 'index']);
-
-// create notepad
-Route::post('/notes', [NoteController::class, 'store']);
