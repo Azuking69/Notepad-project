@@ -15,7 +15,7 @@ Route::get('/notes', [NotePageController::class, 'index']);
 // 새로운 메모장 작성 화면 표시
 Route::post('/notes', [NotePageController::class, 'store']);
 
-// 1개 메모장 취득 화면 표시
+// 1개 메모장 화면 표시
 Route::get('/notes/{id}/edit', [NotePageController::class, 'edit']);
 
 // Update 화면 표시

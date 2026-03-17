@@ -35,4 +35,43 @@ class NotePageController extends Controller
         // 저장후 다시 index에 돌아가기
         return redirect('/notes')->with('success', '저장되었습니다.');
     }
+
+    // 1개 메모장 편집 화면 표시
+    public function edit($id)
+    {
+        // 메모장 1개 가져오기
+        $note = Note::findOrFail($id);
+        return view('notes.edit', compact('note'));
+    }
+
+    // Update 화면 표시
+    public function update(Request $request, $id)
+    {
+        // 
+        $request->validate([
+            'title' => 'required|max:255',
+            'content' => 'required',
+        ]);
+
+        $note = Note::findOrFail($id);
+
+        // 내용을 DB에 저장
+        $note->update([
+            'title' => $request->title,
+            'content' => $request->content,
+        ]);
+
+        // 저장후 다시 index에 돌아가기
+        return redirect('/notes')->with('success', '업데이트했습니다.');
+    }
+
+    // 메모장 삭제 화면 표시
+    public function destroy($id)
+    {
+        $note = Note::findOrFail($id);
+        $note->delete();
+
+        // 삭제후 다시 index에 돌아가기
+        return redirect('/notes')->with('success', '삭제되었습니다.');
+    }
 }
