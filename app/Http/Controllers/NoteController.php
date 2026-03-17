@@ -15,7 +15,7 @@ class NoteController extends Controller
         return response()->json($notes, 200, [], JSON_UNESCAPED_UNICODE);
     }
 
-    // create notepad
+    // 새로운 메모장 작성
     public function store(Request $request)
     {
         $note = Note::create([
@@ -24,5 +24,11 @@ class NoteController extends Controller
         ]);
 
         return response()->json($note, 201);
+    }
+
+    // 1개 메모장 취득
+    public function show($id)
+    {
+        return Note::find($id);
     }
 }
