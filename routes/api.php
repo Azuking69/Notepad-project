@@ -14,3 +14,6 @@ Route::get('/notes/{id}', [NoteController::class, 'show']);
 
 // Update
 Route::put('notes/{id}', [NoteController::class, 'update']);
+
+// 메모장 삭제
+Route::delete('notes/{id}', [NoteController::class, 'destroy']);
