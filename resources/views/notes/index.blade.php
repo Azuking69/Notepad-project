@@ -9,6 +9,24 @@
     <h1>Notes 일람</h1>
 
     <h2>메모장 작성</h2>
+
+    <!-- 저장 성공하면 -->
+    @if (session('success'))
+        <div style="color: green;">
+            {{ session('success') }}
+        </div>
+    @endif
+    <!-- 실수하면 -->
+    @if ($errors->any())
+        <div style="color: red; margin-bottom: 20px;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="/notes" method="POST">
         @csrf
         <div>

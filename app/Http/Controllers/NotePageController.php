@@ -20,6 +20,12 @@ class NotePageController extends Controller
     // 새로운 메모장 작성 화면 표시
     public function store(Request $request)
     {
+        // 빈 내용을 오류로 바꾸기
+        $request->validate([
+            'title' => 'required|max:255',
+            'content' => 'required',
+        ]);
+
         // 내용을 DB에 저장
         Note::create([
             'title' => $request->title,
@@ -27,6 +33,6 @@ class NotePageController extends Controller
         ]);
 
         // 저장후 다시 index에 돌아가기
-        return redirect('/notes');
+        return redirect('/notes')->with('success', '저장되었습니다.');
     }
 }
