@@ -4,7 +4,13 @@
 use App\Http\Controllers\NoteController;
 use Illuminate\Support\Facades\Route;
 
-// Laravel 초기화면 표시
+// Laravel 초기 화면 표시
 Route::get('/', function () {
     return view('welcome');
 });
+
+// 메모장 전부 확인 화면 표시
+Route::get('/notes', [NoteController::class, 'index']);
+
+// 새로운 메모장 작성 화면 표시
+Route::post('/notes', [NoteController::class, 'store']);
