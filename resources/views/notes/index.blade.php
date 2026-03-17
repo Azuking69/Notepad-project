@@ -48,6 +48,14 @@
         <div style="margin-bottom: 20px;">
             <h3>{{$note->title}}</h3>
             <p>{{$note->content}}</p>
+
+            <a href="/notes/{{$note->id}}/edit">편집</a>
+
+            <form action="/notes/{{$note->id}}" method="POST" style="display: inline;">
+                @csrf
+                @method('DELETE')
+                <button type="submit">삭제</button>
+            </form>
         </div>
     @endforeach
 </body>
