@@ -11,3 +11,6 @@ Route::post('/notes', [NoteController::class, 'store']);
 
 // 1개 메모장 취득
 Route::get('/notes/{id}', [NoteController::class, 'show']);
+
+// Update
+Route::put('notes/{id}', [NoteController::class, 'update']);
