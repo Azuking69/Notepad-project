@@ -31,4 +31,17 @@ class NoteController extends Controller
     {
         return Note::find($id);
     }
+
+    // Update
+    public function update(Request $request, $id)
+    {
+        $note = Note::find($id);
+
+        $note->update([
+            'title' => $request->title,
+            'content' => $request->content
+        ]);
+
+        return $note;
+    }
 }
