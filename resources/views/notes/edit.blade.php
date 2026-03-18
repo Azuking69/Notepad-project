@@ -33,6 +33,18 @@
             <textarea name="content">{{$note->content}}</textarea>
         </div>
 
+        <div>
+            <label class="block mb-1 font-medium">디자인</label>
+            <select name="style" class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                <option value="red" {{ $note->style == 'red' ? 'selected' : '' }}>빨간색 메모</option>
+                <option value="blue" {{ $note->style == 'blue' ? 'selected' : '' }}>파란색 메모</option>
+                <option value="yellow" {{ $note->style == 'yellow' ? 'selected' : '' }}>노란 메모</option>
+                <option value="green" {{ $note->style == 'green' ? 'selected' : '' }}>초록색 메모</option>
+                <option value="pink" {{ $note->style == 'pink' ? 'selected' : '' }}>핑크 메모</option>
+                <option value="paper" {{ $note->style == 'paper' ? 'selected' : '' }}>종이</option>
+            </select>
+        </div>
+
         <button type="submit">업데이트</button>
     </form>
 

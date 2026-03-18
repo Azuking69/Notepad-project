@@ -24,7 +24,7 @@ class NotePageController extends Controller
         $request->validate([
             'title' => 'required|max:255',
             'content' => 'required',
-            'style' => 'required|in:yellow,pink,blue,paper',
+            'style' => 'required|in:red,blue,yellow,green,pink,paper',
         ]);
 
         // 내용을 DB에 저장
@@ -53,7 +53,7 @@ class NotePageController extends Controller
         $request->validate([
             'title' => 'required|max:255',
             'content' => 'required',
-            'style' => 'required|in:yellow,pink,blue,paper',
+            'style' => 'required|in:red,blue,yellow,green,pink,paper',
         ]);
 
         $note = Note::findOrFail($id);
