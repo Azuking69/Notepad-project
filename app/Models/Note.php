@@ -7,5 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Note extends Model
 {
     // input data
-    protected $fillable = ['title', 'content', 'style'];
+    protected $fillable = ['title', 'content', 'style', 'label'];
 }
