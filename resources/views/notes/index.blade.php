@@ -9,7 +9,7 @@
 <body class="bg-gray-100 text-gray-900">
     <div class="max-w-4xl mx-auto px-4 py-10">
         <div class="bg-white rounded-2xl shadow p-6 mb-8">
-            <h1 class="text-3xl front-bold mb-6">메모장 작성</h1>
+            <h1 class="text-3xl font-bold mb-6">메모장 작성</h1>
 
             <!-- 저장 성공하면 -->
             @if (session('success'))
@@ -76,6 +76,13 @@
 
                 <div class="rounded-2xl p-4 shadow-md border border-gray-200 {{ $styleClass }}">
                     <div class="mx-auto mb-3 h-3 w-12 rounded bg-gray-300"></div>
+
+                        @if($note->label)
+                            <div class="text-xs mb-2 font-bold text-gray-600">
+                                # {{ $note->label }}
+                            </div>
+                        @endif
+
                         <h3 class="text-xl font-bold mb-2 break-words">{{$note->title}}</h3>
                         <p class="text-gray-800 whitespace-pre-line break-words min-h-[80px]">{{$note->content}}</p>
 
