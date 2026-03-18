@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Notes</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <h1>Notes 일람</h1>
-
-    <h2>메모장 작성</h2>
+    <h1>메모장 작성</h1>
 
     <!-- 저장 성공하면 -->
     @if (session('success'))
@@ -42,7 +41,7 @@
 
     <hr>
 
-    <h2>일람</h2>
+    <h1>일람</h1>
 
     @foreach($notes as $note)
         <div style="margin-bottom: 20px;">
