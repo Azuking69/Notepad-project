@@ -9,12 +9,21 @@ use Illuminate\Http\Request;
 class NotePageController extends Controller
 {
     // 메모장 전부 확인 화면 표시
-    public function index()
+    public function index(Request $request)
     {
-        // DB에서 note를 다 가져오기
-        $notes = Note::latest()->get();
+        // URL에서 label를 취득
+        $label = $request->query('label');
+
+        // label이 있을 때
+        if ($label) {
+            $notes = \App\Models\Note::where('label', $label)->latest()->get();
+        // 없을 때 전부 취득
+        } else {
+            $notes = \App\Models\Note::latest()->get();
+        }
+
         // 화면에 출력
-        return view('notes.index', compact('notes'));
+        return view('notes.index', compact('notes', 'label'));
     }
 
     // 새로운 메모장 작성 화면 표시
