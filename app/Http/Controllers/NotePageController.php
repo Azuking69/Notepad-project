@@ -22,8 +22,16 @@ class NotePageController extends Controller
             $notes = \App\Models\Note::latest()->get();
         }
 
+        // DB에 있는 label를 중복되지 않도록 모음
+        $labels = Note::whereNotNull('label')
+        ->where('label', '!=', '')
+        ->select('label')
+        ->distinct()
+        ->orderBy('label')
+        ->pluck('label');
+
         // 화면에 출력
-        return view('notes.index', compact('notes', 'label'));
+        return view('notes.index', compact('notes', 'label', 'labels'));
     }
 
     // 새로운 메모장 작성 화면 표시
