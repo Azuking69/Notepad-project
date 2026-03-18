@@ -25,6 +25,7 @@ class NotePageController extends Controller
             'title' => 'required|max:255',
             'content' => 'required',
             'style' => 'required|in:red,blue,yellow,green,pink,paper',
+            'label' => 'nullable|max:50',
         ]);
 
         // 내용을 DB에 저장
@@ -32,6 +33,7 @@ class NotePageController extends Controller
             'title' => $request->title,
             'content' => $request->content,
             'style' => $request->style,
+            'label' => $request->label
         ]);
 
         // 저장후 다시 index에 돌아가기
@@ -54,6 +56,7 @@ class NotePageController extends Controller
             'title' => 'required|max:255',
             'content' => 'required',
             'style' => 'required|in:red,blue,yellow,green,pink,paper',
+            'label' => 'nullable|max:50',
         ]);
 
         $note = Note::findOrFail($id);
@@ -63,6 +66,7 @@ class NotePageController extends Controller
             'title' => $request->title,
             'content' => $request->content,
             'style' => $request->style,
+            'label' => $request->label,
         ]);
 
         // 저장후 다시 index에 돌아가기

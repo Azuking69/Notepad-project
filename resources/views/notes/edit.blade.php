@@ -26,6 +26,13 @@
                 @method('PUT')
 
                 <div>
+                    <label class="block mb-1 font-medium">분류명</label>
+                    <input type="text" name="label"
+                        value="{{ $note->label }}"
+                        class="w-full rounded-lg border border-gray-300 px-3 py-2">
+                </div>
+
+                <div>
                     <label class="block mb-1 font-medium">주제</label><br>
                     <input type="text" name="title" value="{{$note->title}}"
                     class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
