@@ -1,59 +1,173 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📝 메모각(メモガク) – Laravel Notepad　Project
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+🇯🇵 Laravelを用いて、CRUD・分類・デザイン変更機能を備えたメモ帳アプリを開発。素のPHPで学んだ知識をもとに、フレームワークによる構造整理を理解することを目的とした。
 
-## About Laravel
+🇬🇧 A memo application built with Laravel featuring CRUD, categorization, and customizable design. The goal is to understand structured backend architecture based on plain PHP knowledge.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🇰🇷 Laravel를 사용하여 CRUD, 분류, 디자인 기능을 포함한 메모 앱을 개발하였다. 순수 PHP를 기반으로 구조화된 백엔드 설계를 이해하는 것이 목적이다。
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+# 🎯 プロジェクト目的 / Project Purpose / 프로젝트 목적
 
-## Learning Laravel
+🇯🇵 Laravelを使い、PHPの処理がどのように整理されるかを理解する。
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+🇬🇧 Understand how Laravel organizes backend logic compared to plain PHP.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+🇰🇷 Laravel를 통해 PHP 로직이 어떻게 구조화되는지 이해한다。
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 🧠 システム構造 / System Architecture / 시스템 구조
 
-### Premium Partners
+```text
+Route
+  ↓
+Controller
+  ↓
+Model
+  ↓
+Database
+  ↓
+View
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+🇯🇵 各層の役割
 
-## Contributing
+🇬🇧 Layer responsibilities
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+🇰🇷 레이어 역할
 
-## Code of Conduct
+| Layer      | 日本語       | English              | 한국어        |
+| ---------- | --------- | -------------------- | ---------- |
+| Route      | URLと処理の接続 | Routes requests      | URL과 처리 연결 |
+| Controller | リクエスト処理   | Handles request      | 요청 처리      |
+| Model      | DBとの連携    | Database interaction | DB 연결      |
+| Database   | データ保存     | Data storage         | 데이터 저장     |
+| View       | 画面表示      | UI rendering         | 화면 출력      |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+# ✨ 主な機能 / Features / 주요 기능
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| 日本語    | English         | 한국어      |
+| ------ | --------------- | -------- |
+| メモ一覧表示 | View notes      | 메모 목록 조회 |
+| 新規作成   | Create note     | 메모 생성    |
+| 編集     | Edit note       | 메모 수정    |
+| 削除     | Delete note     | 메모 삭제    |
+| デザイン変更 | Change style    | 스타일 변경   |
+| 分類機能   | Label notes     | 라벨 분류    |
+| 絞り込み   | Filter by label | 라벨 필터    |
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 💡 設計方針 / Design Concept / 설계 방침
+
+🇯🇵 個人用アプリとして設計し、認証機能はあえて実装していない。構造理解に集中するためである。
+
+🇬🇧 Designed as a personal tool without authentication to focus on understanding architecture.
+
+🇰🇷 개인용 앱으로 설계하였으며, 구조 이해에 집중하기 위해 인증 기능은 포함하지 않았다。
+
+---
+
+# 📚 使用技術 / Tech Stack / 사용 기술
+
+| 技術          | 内容                    |
+| ----------- | --------------------- |
+| Framework   | Laravel 12            |
+| Language    | PHP                   |
+| Database    | MySQL                 |
+| View        | Blade                 |
+| CSS         | Tailwind CSS          |
+| Build Tool  | Vite                  |
+| Environment | Docker / Laravel Sail |
+
+---
+
+# 📡 処理フロー / Flow / 흐름
+
+```text
+Form Input
+   ↓
+Route
+   ↓
+Controller
+   ↓
+Model
+   ↓
+Database
+   ↓
+View
+```
+
+🇯🇵 フォーム入力からデータ保存・画面反映までの流れを示す。
+
+🇬🇧 Shows the flow from user input to database storage and UI rendering.
+
+🇰🇷 사용자 입력부터 DB 저장 및 화면 출력까지의 흐름을 나타낸다。
+
+---
+
+# 🚀 工夫した点 / Highlights / 특징
+
+🇯🇵 機能を増やしすぎず、構造理解を優先した設計にした。実用性も考え、分類・デザイン機能を追加した。
+
+🇬🇧 Focused on clean architecture rather than adding too many features, while keeping practical usability with labels and styles.
+
+🇰🇷 기능을 과도하게 추가하지 않고 구조 이해를 우선했으며, 라벨과 스타일 기능으로 실용성을 높였다。
+
+---
+
+# 😥 課題と学び / Challenges & Learning / 어려웠던 점
+
+🇯🇵 ControllerとModelの役割分担や、migrationの扱いに苦労したが、処理を分ける重要性を理解できた。
+
+🇬🇧 Faced challenges in understanding layer responsibilities and migrations, but learned the importance of separation of concerns.
+
+🇰🇷 Controller와 Model의 역할 분리 및 migration 이해가 어려웠지만, 역할 분리의 중요성을 배웠다。
+
+---
+
+# 🔗 Omamoriとの関係 / Relation / 연관성
+
+```text
+Laravel
+Route → Controller → Model
+
+Omamori
+Router → Controller → Service → Repository
+```
+
+🇯🇵 Laravelで理解した構造はOmamoriプロジェクトにも応用できた。
+
+🇬🇧 The structure learned in Laravel is directly applicable to the Omamori project.
+
+🇰🇷 Laravel에서 이해한 구조는 Omamori 프로젝트에도 적용할 수 있었다。
+
+---
+
+# 🌱 今後の改善 / Future Work / 향후 개선
+
+🇯🇵 JWT認証の追加、API化、UI改善を行う予定。
+
+🇬🇧 Plan to add JWT authentication, API separation, and UI improvements.
+
+🇰🇷 JWT 인증 추가, API 분리, UI 개선을 진행할 예정이다。
+
+---
+
+# 📌 まとめ / Summary / 요약
+
+🇯🇵 Laravelでメモ帳アプリを開発し、CRUD・分類・デザイン機能を通してフレームワークの構造を理解した。
+
+🇬🇧 Built a memo app with Laravel to understand backend architecture through CRUD and design features.
+
+🇰🇷 Laravel로 메모 앱을 구현하며 CRUD와 구조 설계를 이해하였다。
+
+---
+
+## 📚 Framework
+
+This project is built with Laravel.
