@@ -61,6 +61,21 @@
             <hr>
 
             <h1 class="text-3xl font-bold mb-6">일람</h1>
+            <!-- Controller에서 선택한 분류를 보내기 -->
+            <div class="mb-4 flex flex-wrap gap-2">
+                <a href="/notes"
+                class="rounded-lg px-3 py-1 text-sm {{ empty($label) ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-900' }}">
+                    전체
+                </a>
+
+                @foreach ($labels as $item)
+                    <a href="/notes?label={{ urlencode($item) }}"
+                    class="rounded-lg px-3 py-1 text-sm {{ $label === $item ? 'bg-gray-900 text-white' : 'bg-gray-200 text-gray-900' }}">
+                        {{ $item }}
+                    </a>
+                @endforeach
+            </div>
+
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach($notes as $note)
                 @php
