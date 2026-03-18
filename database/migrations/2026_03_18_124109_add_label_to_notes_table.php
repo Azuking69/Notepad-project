@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('notes', function (Blueprint $table) {
-            //
+            // label 만들기
+            // 없으면 null
+             $table->string('label')->nullable();
         });
     }
 
@@ -22,7 +24,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('notes', function (Blueprint $table) {
-            //
+            // 데이블에 보내기
+            $table->dropColumn('label');
         });
     }
 };
